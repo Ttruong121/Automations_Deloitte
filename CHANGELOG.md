@@ -5,6 +5,8 @@ All notable changes to this repo are documented here. Format is loosely based on
 ## [Unreleased]
 
 ### Added
+- `templates/`: blank, header-only versions of `1 - Import List.csv`, `Re-Enable List.csv`, `2 - Group List.csv`, and `task.xlsx`. The import template adds a `CC_Email` column.
+- `Okta/Send-RITMEmails.ps1`: optional `CC_Email` column. Client addresses are added to CC along with the service desk address. Several addresses are separated by semicolons. Invalid or conflicting values skip the ticket with a warning.
 - Repo structure with `Okta/` and `Weekly Report/` folders and per-folder READMEs.
 - `Script Menu.ps1` and `menu.bat` launcher (main menu for Okta and Weekly Report).
 - `Okta/Send-RITMEmails.ps1`: one email per RITM/INC ticket, for new and re-enabled accounts.

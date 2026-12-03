@@ -5,6 +5,10 @@
 
   Run this after the accounts are created in Okta and assigned to their groups.
 
+  CC: the service desk address (-CcAddress) plus any address in the CC_Email column for that ticket.
+  CC_Email is optional. To add several client addresses, separate them with semicolons (not commas).
+  Every row on the same ticket must have the same CC_Email value, or that ticket is skipped.
+
 .EXAMPLE
   # Menu: pick 1 (new accounts), 2 (re-enabled accounts), or Q. Batches run until you pick Q.
   .\Send-RITMEmails.ps1 -EmailMode Draft
@@ -39,6 +43,8 @@ $presets = @{
     New      = @{ Subject = 'Okta Account Creation'; Heading = 'Okta account creation is complete and activation is sent to their email:' }
     ReEnable = @{ Subject = 'Okta Re-Enable';        Heading = "Okta's Re-enabled. Please have them log in before 8 AM CST tomorrow." }
 }
+
+$emailPattern = '^[^@\s]+@[^@\s]+\.[^@\s]+$'
 
 function Get-Trimmed([object]$Value) { ([string]$Value).Trim() }
 
@@ -89,6 +95,24 @@ function Send-Batch([string]$BatchType) {
         }
         $to = $requesters[0]
 
+        # Optional client CC from the CC_Email column: one address, or several separated by semicolons.
+        # Every row on the ticket must have the same value.
+        $ccValues = @($ticket.Group | ForEach-Object { Get-Trimmed $_.CC_Email } | Where-Object { $_ } | Sort-Object -Unique)
+        if ($ccValues.Count -gt 1) {
+            Write-Warning "Skipped $ticketNumber : CC_Email differs between rows ($($ccValues -join ' | ')). Make them the same."
+            continue
+        }
+        $clientCc = @()
+        if ($ccValues.Count -eq 1) {
+            $clientCc = @($ccValues[0].Split(';') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+            $badCc = @($clientCc | Where-Object { $_ -notmatch $emailPattern })
+            if ($badCc.Count -gt 0) {
+                Write-Warning "Skipped $ticketNumber : CC_Email is not a valid address: $($badCc -join ', ')."
+                continue
+            }
+        }
+        $ccText = (@(@($CcAddress) + $clientCc | Where-Object { $_ } | Select-Object -Unique)) -join ';'
+
         # Re-enable emails never include the password. It stays in the list for you to send in Teams.
         $tableRows = $ticket.Group | ForEach-Object {
             if ($BatchType -eq 'ReEnable') {
@@ -102,7 +126,7 @@ function Send-Batch([string]$BatchType) {
         $subject = "RE: $subjectWording SNow# $ticketNumber"
 
         if ($EmailMode -eq 'Preview') {
-            Write-Host "$ticketNumber | To: $to | CC: $CcAddress | Users: $(@($ticket.Group).Count)"
+            Write-Host "$ticketNumber | To: $to | CC: $ccText | Users: $(@($ticket.Group).Count)"
             Write-Host "   Subject: $subject"
             continue
         }
@@ -110,7 +134,7 @@ function Send-Batch([string]$BatchType) {
         if (-not $outlook) { $outlook = New-Object -ComObject Outlook.Application }
         $mail = $outlook.CreateItem(0)   # 0 = olMailItem
         $mail.To       = $to
-        $mail.CC       = $CcAddress
+        $mail.CC       = $ccText
         $mail.Subject  = $subject
         $mail.HTMLBody = @"
 <table border="1" cellpadding="4" style="border-collapse:collapse">

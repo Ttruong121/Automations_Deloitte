@@ -8,8 +8,11 @@ PowerShell scripts that draft (and, when explicitly confirmed, send) recurring O
 Automations/
 ├── menu.bat                       # Double-click to open the Script Menu
 ├── Script Menu.ps1                # Main menu: Okta and Weekly Report
+├── templates/                     # Blank input files with the correct headers (tracked)
+│   ├── Okta/
+│   └── Weekly Report/
 ├── Okta/
-│   ├── README.md                  # Okta scripts and input file formats
+│   ├── README.md                  # Okta scripts, CC behavior, and input file formats
 │   └── Send-RITMEmails.ps1        # One email per RITM/INC ticket
 ├── Weekly Report/
 │   ├── README.md                  # Weekly report script notes
@@ -19,7 +22,7 @@ Automations/
 └── README.md
 ```
 
-Input data (`*.csv`, `*.xlsx` in the script folders) is git-ignored. See `.gitignore`.
+Input data (`*.csv`, `*.xlsx` in the script folders) is git-ignored. Use the blank files in `templates/` as a starting point. See `.gitignore`.
 
 ## Requirements
 
@@ -31,7 +34,7 @@ Input data (`*.csv`, `*.xlsx` in the script folders) is git-ignored. See `.gitig
 
 1. Double-click `menu.bat` (or right-click `Script Menu.ps1` > Run with PowerShell).
 2. Pick `1` for Okta or `2` for Weekly Report, then pick a mode.
-3. `Preview` prints only. `Draft` saves to Outlook Drafts. `Send` requires typing `SEND`.
+3. `Preview` prints only. `Draft` saves to Outlook Drafts. `Send` sends the emails and requires typing `SEND`.
 
 ## Adding a script
 
@@ -46,4 +49,4 @@ Input data (`*.csv`, `*.xlsx` in the script folders) is git-ignored. See `.gitig
 git clone https://github.com/Ttruong121/Automations_Deloitte.git
 ```
 
-Then copy your input files (CSV and XLSX) into the matching folders. They are not stored in Git.
+Then copy your input files (CSV and XLSX) into the matching folders. They are not stored in Git. Start from the blank files in `templates/` if you need a fresh sheet.
