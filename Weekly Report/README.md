@@ -1,15 +1,17 @@
 # Weekly Report
 
-Scripts for weekly report automation (for example, drafting the weekly status email in the agreed format for each use case).
+## Scripts
 
-## Adding a script
+- `Weekly-TicketReport.ps1` - reads the weekly ServiceNow export and builds the "Weekly Ticket Report" email with the workbook attached.
+  - Default window: the Saturday-to-Saturday week ending on the most recent Saturday (`-WeekEnding` overrides).
+  - Modes: `Preview` (print numbers only), `Draft` (default), `Send`.
+  - Dynatrace and Low Disk Alert tickets are not in the export. Pass their counts with `-DynatraceCount` and `-LowDiskAlertCount`.
 
-1. Save the script here as a `.ps1` file, using a short, descriptive name with no spaces (for example, `Draft-WeeklyStatus.ps1`).
-2. Open the menu (`menu.bat` in the repo root) and press `R` to rescan. The script appears under `[Weekly Report]`.
-3. Add a short header comment to the script describing what it does, its inputs, and where its output goes.
+## Input files (not in Git)
 
-## Conventions
+Place `task.xlsx` (the ServiceNow export) next to `Weekly-TicketReport.ps1`. It is git-ignored because it contains ticket data.
 
-- Keep one script per use case, so the formatting for each use case stays separate and easy to change.
-- Do not commit report data, recipient lists, or anything containing client or personal information. Those belong in the ignored `data/` or `output/` folders.
-- Drafts should be created for review, not sent automatically.
+## Notes
+
+- The script reads the .xlsx directly and does not need Excel.
+- Recipients and the signature are currently hard-coded in the script.

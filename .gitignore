@@ -1,4 +1,10 @@
-# Generated output and local data (never commit real report content)
+# Input data and exports. These hold real account, ticket, and password data and must stay local.
+# Keep them next to their scripts on your machine; they are not tracked.
+Okta/*.csv
+Weekly Report/*.csv
+Weekly Report/*.xlsx
+
+# Generated output and local data
 output/
 data/
 drafts/

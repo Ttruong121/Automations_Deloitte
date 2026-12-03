@@ -1,63 +1,49 @@
 # Automations
 
-A collection of PowerShell scripts that automate email drafting for recurring work. Each script formats its draft for a specific use case. A single menu launches all of them.
+PowerShell scripts that draft (and, when explicitly confirmed, send) recurring Outlook emails for Okta account work and the weekly ticket report.
 
 ## Structure
 
 ```
 Automations/
-├── menu.bat              # Double-click to open the menu (launches menu.ps1)
-├── menu.ps1              # Lists and runs every script in the category folders
-├── Okta/                 # Okta-related email drafting scripts
-│   └── README.md
-├── Weekly Report/        # Weekly report email drafting scripts
-│   └── README.md
-├── CHANGELOG.md          # History of notable changes
-├── CLAUDE.md             # Instructions for Claude Code working in this repo
+├── menu.bat                       # Double-click to open the Script Menu
+├── Script Menu.ps1                # Main menu: Okta and Weekly Report
+├── Okta/
+│   ├── README.md                  # Okta scripts and input file formats
+│   └── Send-RITMEmails.ps1        # One email per RITM/INC ticket
+├── Weekly Report/
+│   ├── README.md                  # Weekly report script notes
+│   └── Weekly-TicketReport.ps1    # Weekly ticket report email
+├── CHANGELOG.md
+├── CLAUDE.md                      # Guidance for Claude Code
 └── README.md
 ```
 
-Ignored by Git (see `.gitignore`): `output/`, `data/`, `drafts/`, logs, and any secrets or `.env` files.
+Input data (`*.csv`, `*.xlsx` in the script folders) is git-ignored. See `.gitignore`.
 
 ## Requirements
 
-- Windows with PowerShell 5.1 or later (included with Windows 10 and 11)
-- Git for Windows (optional, for version control)
-- Claude Code (optional, for working on the repo with Claude)
+- Windows with PowerShell 5.1 (included with Windows 10 and 11)
+- Microsoft Outlook (desktop), for the email scripts
+- Claude Code (optional)
 
-## Running the menu
+## Running
 
-1. Double-click `menu.bat`, or run from PowerShell:
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\menu.ps1
-   ```
-2. Enter the number of the script to run.
-3. Press `R` to rescan after adding new scripts. Press `Q` to quit.
+1. Double-click `menu.bat` (or right-click `Script Menu.ps1` > Run with PowerShell).
+2. Pick `1` for Okta or `2` for Weekly Report, then pick a mode.
+3. `Preview` prints only. `Draft` saves to Outlook Drafts. `Send` requires typing `SEND`.
 
-## Adding a new script
+## Adding a script
 
-1. Put the `.ps1` file in the matching category folder (`Okta` or `Weekly Report`).
-2. Start the script with a comment header covering its purpose, inputs, and output.
-3. Press `R` in the menu, or restart it.
+1. Put the script in the matching folder.
+2. Add a comment-based help header (`.SYNOPSIS`, `.DESCRIPTION`, `.EXAMPLE`).
+3. Add a menu entry in `Script Menu.ps1` (the menu lists scripts explicitly, so new scripts are not discovered automatically).
+4. Add a line to `CHANGELOG.md` under "Unreleased".
 
-To add a new category, create the folder under the repo root and add its name to the `$Categories` list at the top of `menu.ps1`.
-
-## Setting up on your machine
-
-This repo is kept in Git so that changes are tracked and can be shared. To get it working on your Windows machine:
+## Setting up on another machine
 
 ```bash
 git clone https://github.com/Ttruong121/Automations_Deloitte.git
 ```
 
-If you are working inside your OneDrive folder (`Claude\Automation`), clone it there or copy the scripts in. Keep `output/` and `data/` local, since they are excluded from Git.
-
-## Working with Claude
-
-`CLAUDE.md` tells Claude Code how this repo is organized, its conventions, and what it should and should not do. Start Claude Code from the repo root so it picks up that file automatically.
-
-## Contributing
-
-1. Make changes on a feature branch.
-2. Update `CHANGELOG.md` under "Unreleased".
-3. Open a pull request for review.
+Then copy your input files (CSV and XLSX) into the matching folders. They are not stored in Git.

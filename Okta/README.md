@@ -1,15 +1,26 @@
 # Okta
 
-Scripts for Okta-related automation (for example, drafting account, access, or provisioning emails that follow the Okta formatting).
+## Scripts
 
-## Adding a script
+- `Send-RITMEmails.ps1` - creates one Outlook email per RITM/INC ticket, listing every user on that ticket so ServiceNow adds it to the ticket notes.
+  - Type `New` uses `1 - Import List.csv` (subject "Okta Account Creation").
+  - Type `ReEnable` uses `Re-Enable List.csv` (subject "Okta Re-Enable").
+  - Modes: `Preview` (print only), `Draft` (save to Outlook Drafts), `Send` (requires typing `SEND`).
+  - Run after the accounts are created in Okta and assigned to groups.
 
-1. Save the script here as a `.ps1` file, using a short, descriptive name with no spaces (for example, `Draft-AccessRequest.ps1`).
-2. Open the menu (`menu.bat` in the repo root) and press `R` to rescan. The script appears under `[Okta]`.
-3. Add a short header comment to the script describing what it does, its inputs, and where its output goes.
+## Input files (not in Git)
+
+Place these next to `Send-RITMEmails.ps1` on your machine. They are git-ignored because they contain user data.
+
+| File | Columns |
+| --- | --- |
+| `1 - Import List.csv` | login, firstName, lastName, email, EmployeeType, Ticket_Number, Requester_Email, secondEmail, PhysicalOfficeName, URL |
+| `Re-Enable List.csv` | Ticket_Number, login, Password, Requester_Email |
+| `2 - Group List.csv` | userIdOrLogin (not used by the script yet) |
+
+**Warning:** `Re-Enable List.csv` contains plaintext passwords. Delete the rows after sending, and do not copy the file to shared or synced locations.
 
 ## Conventions
 
-- Do not hard-code credentials, API tokens, or Okta org URLs. Read them from environment variables or a secure store (for example, `$env:OKTA_ORG_URL`, `$env:OKTA_TOKEN`).
-- Drafts should be created for review, not sent automatically.
-- Put shared email formatting in a single helper rather than copying it into each script.
+- Do not commit the CSV files.
+- Sheets must not contain commas inside a field (the script splits on commas).
