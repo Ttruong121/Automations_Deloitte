@@ -1,0 +1,18 @@
+# Generated output and local data (never commit real report content)
+output/
+data/
+drafts/
+*.log
+
+# Secrets and local settings
+.env
+*.env
+credentials*
+*.secret
+.claude/settings.local.json
+
+# Windows / OneDrive
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
