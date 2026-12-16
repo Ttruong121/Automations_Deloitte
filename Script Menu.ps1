@@ -3,6 +3,7 @@
   Menu for the automation scripts. Right-click > Run with PowerShell.
     1 = Okta      -> Okta\Send-RITMEmails.ps1
     2 = Weekly Report -> Weekly Report\Weekly-TicketReport.ps1
+    3 = RSA Exemption -> Server Tools\Set-RSAExemption.ps1 (opens a window)
 
   Each menu item opens its own submenu. Pick Back to return here, Q to close.
   Sending always asks you to type SEND first.
@@ -10,6 +11,7 @@
 
 $oktaScript   = Join-Path $PSScriptRoot 'Okta\Send-RITMEmails.ps1'
 $weeklyScript = Join-Path $PSScriptRoot 'Weekly Report\Weekly-TicketReport.ps1'
+$rsaScript    = Join-Path $PSScriptRoot 'Server Tools\Set-RSAExemption.ps1'
 
 # Shows the mode choices and returns Preview, Draft, Send, or $null for Back
 function Read-EmailMode {
@@ -71,12 +73,14 @@ while ($true) {
     Write-Host 'Script Menu' -ForegroundColor Green
     Write-Host '1 = Okta'
     Write-Host '2 = Weekly Report'
+    Write-Host '3 = RSA Exemption (opens a window)'
     Write-Host 'Q = close'
-    $answer = (Read-Host 'Pick 1, 2, or Q').Trim().ToUpper()
+    $answer = (Read-Host 'Pick 1, 2, 3, or Q').Trim().ToUpper()
     switch ($answer) {
         '1' { Show-OktaMenu }
         '2' { Show-WeeklyMenu }
+        '3' { & $rsaScript }
         'Q' { return }
-        default { Write-Warning 'Enter 1, 2, or Q.' }
+        default { Write-Warning 'Enter 1, 2, 3, or Q.' }
     }
 }

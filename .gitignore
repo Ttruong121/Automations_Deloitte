@@ -4,6 +4,9 @@ Okta/*.csv
 Weekly Report/*.csv
 Weekly Report/*.xlsx
 
+# Local tool settings
+Server Tools/*.settings.json
+
 # Generated output and local data
 output/
 data/

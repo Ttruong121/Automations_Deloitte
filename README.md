@@ -7,7 +7,7 @@ PowerShell scripts that draft (and, when explicitly confirmed, send) recurring O
 ```
 Automations/
 ├── menu.bat                       # Double-click to open the Script Menu
-├── Script Menu.ps1                # Main menu: Okta and Weekly Report
+├── Script Menu.ps1                # Main menu: Okta, Weekly Report, RSA Exemption
 ├── templates/                     # Blank input files with the correct headers (tracked)
 │   ├── Okta/
 │   └── Weekly Report/
@@ -17,6 +17,10 @@ Automations/
 ├── Weekly Report/
 │   ├── README.md                  # Weekly report script notes
 │   └── Weekly-TicketReport.ps1    # Weekly ticket report email
+├── Server Tools/
+│   ├── README.md                  # RSA exemption GUI notes
+│   ├── Set-RSAExemption.ps1       # GUI: add/remove/check the exemption account
+│   └── RSAExemption.Core.ps1      # Shared worker logic
 ├── CHANGELOG.md
 ├── CLAUDE.md                      # Guidance for Claude Code
 └── README.md
@@ -33,7 +37,7 @@ Input data (`*.csv`, `*.xlsx` in the script folders) is git-ignored. Use the bla
 ## Running
 
 1. Double-click `menu.bat` (or right-click `Script Menu.ps1` > Run with PowerShell).
-2. Pick `1` for Okta or `2` for Weekly Report, then pick a mode.
+2. Pick `1` for Okta or `2` for Weekly Report, then pick a mode. Pick `3` for the RSA Exemption window (see `Server Tools/README.md`).
 3. `Preview` prints only. `Draft` saves to Outlook Drafts. `Send` sends the emails and requires typing `SEND`.
 
 ## Adding a script
